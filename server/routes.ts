@@ -2,8 +2,17 @@ import type { Express } from "express";
 import { storage } from "./storage";
 import { insertTypingTestSchema } from "../shared/schema";
 
+/**
+ * Registers all the API routes for the application.
+ * @param app The Express application instance.
+ */
 export async function registerRoutes(app: Express) { // Убрали возвращаемый тип
-  // Proxy route for quotable.io API to avoid CORS issues
+  /**
+   * @route GET /api/quote
+   * @description Fetches a random quote from the quotable.io API.
+   * If the API fails, it returns a random fallback quote.
+   * This acts as a proxy to avoid CORS issues in the client.
+   */
   app.get("/api/quote", async (req, res) => {
     try {
       const response = await fetch("https://api.quotable.io/random?minLength=150&maxLength=300");
@@ -41,7 +50,11 @@ export async function registerRoutes(app: Express) { // Убрали возвр�
     }
   });
 
-  // Save typing test result
+  /**
+   * @route POST /api/typing-test
+   * @description Saves a typing test result to the database.
+   * The request body should be a valid TypingTest object.
+   */
   app.post("/api/typing-test", async (req, res) => {
     try {
       const validatedData = insertTypingTestSchema.parse(req.body);
@@ -53,7 +66,11 @@ export async function registerRoutes(app: Express) { // Убрали возвр�
     }
   });
 
-  // Get user's typing test history
+  /**
+   * @route GET /api/typing-test/user/:userId
+   * @description Fetches the typing test history for a given user.
+   * @param {number} userId - The ID of the user.
+   */
   app.get("/api/typing-test/user/:userId", async (req, res) => {
     try {
       const userId = parseInt(req.params.userId);
@@ -69,7 +86,11 @@ export async function registerRoutes(app: Express) { // Убрали возвр�
     }
   });
 
-  // Get user's best score
+  /**
+   * @route GET /api/typing-test/best/:userId
+   * @description Fetches the best typing test score for a given user.
+   * @param {number} userId - The ID of the user.
+   */
   app.get("/api/typing-test/best/:userId", async (req, res) => {
     try {
       const userId = parseInt(req.params.userId);
@@ -85,7 +106,12 @@ export async function registerRoutes(app: Express) { // Убрали возвр�
     }
   });
 
-  // Create a simple test user for demo purposes
+  /**
+   * @route POST /api/user
+   * @description Creates a new user or retrieves an existing one.
+   * If the user already exists, it returns the existing user.
+   * @param {string} username - The username of the user to create.
+   */
   app.post("/api/user", async (req, res) => {
     try {
       const { username } = req.body;

@@ -4,6 +4,10 @@ import { registerRoutes } from './routes';
 import { honoMiddleware as viteMiddleware } from './vite';
 import 'dotenv/config';
 
+/**
+ * Creates and configures an Express server for development.
+ * This server proxies API requests and serves the Vite development server.
+ */
 async function createDevServer() {
   const app = express();
   const port = process.env.PORT ? parseInt(process.env.PORT) : 3000;
