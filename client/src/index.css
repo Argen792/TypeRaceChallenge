@@ -69,25 +69,24 @@
 }
 
 /* Custom typing game styles */
+.typing-text span {
+  padding: 1px 2px;
+  border-radius: 3px;
+}
+
 .char-correct {
   background-color: var(--correct);
   color: hsl(122, 40%, 20%);
-  border-radius: 3px;
-  padding: 1px 2px;
 }
 
 .char-incorrect {
   background-color: var(--incorrect);
   color: hsl(0, 50%, 30%);
-  border-radius: 3px;
-  padding: 1px 2px;
 }
 
 .char-current {
   background-color: var(--current);
   color: hsl(207, 60%, 20%);
-  border-radius: 3px;
-  padding: 1px 2px;
   animation: pulse 1s infinite;
 }
 
